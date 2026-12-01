@@ -1,0 +1,58 @@
+# Box cue for overlapping animals (draft repository, private)
+
+Code and data lists for: "Top-down pose models confuse overlapping animals when they are not told the target's extent" (A. A. Rajhi, manuscript in preparation).
+
+## Contents
+- `configs/` – MMPose 1.3.2 configs of the models in the paper (RTMPose-s/t/m, HRNet-W32, Lite-HRNet-18, MobileNetV2, ViTPose-B teacher, RTMO-s, pose-proposal baseline, two-fold APT-36K models T01/T02).
+- `mmpose_ext/` – added MMPose modules: the neighbour-box channel transform, 4-channel backbones with a zero-initialised extra convolution, data preprocessor, distillers. Copy into the matching folders of MMPose 1.3.2; `heads_init.patch` is the one change to an existing MMPose file.
+- `tools/` – test-set construction (overlap groups), two-fold split, end-to-end pipeline, statistics (seed-aware paired video bootstrap, Holm correction), efficiency and figures.
+- `scripts/` – Windows batch files with the exact training and test commands.
+- `data_lists/` – APT-36K and APTv2 overlap test annotations (derived from the public datasets) and the APT-36K two-fold split.
+- `weights_inventory.txt` – trained checkpoints (about 4.7 GB in total; to be released separately, e.g. Zenodo).
+
+## Model names
+Names as in the paper and Supplementary Table S13. "Run ID" is the prefix of the training folders and of the checkpoints in `weights_inventory.txt`. Files starting with `base_` are shared settings that other configs build on.
+
+| Name in the paper | Network | Config | Run ID |
+|---|---|---|---|
+| Plain model | rtmpose-s | `configs/plain_rtmpose-s.py` | E04s |
+| Empty channel | rtmpose-s | `configs/empty-channel_rtmpose-s.py` | R04snb0 |
+| Random region | rtmpose-s | `configs/random-region_rtmpose-s.py` | R08rand |
+| Centre point | rtmpose-s | `configs/centre-point_rtmpose-s.py` | R09ctr |
+| Wrong-size box | rtmpose-s | `configs/wrong-size-box_rtmpose-s.py` | R10ws |
+| Own-box model | rtmpose-s | `configs/own-box_rtmpose-s.py` | R04sown |
+| Own-box model, jitter | rtmpose-s | `configs/own-box-jitter_rtmpose-s.py` | R06ownJ |
+| Four-level map | rtmpose-s | `configs/four-level-map_rtmpose-s.py` | R05sg |
+| Neighbour-box model | rtmpose-s | `configs/neighbour-box_rtmpose-s.py` | R04snbE |
+| Neighbour boxes, no empty-channel training | rtmpose-s | `configs/neighbour-box-no-empty-training_rtmpose-s.py` | R04snb |
+| Neighbour boxes, no 0.7 rule | rtmpose-s | `configs/neighbour-box-no-0.7-rule_rtmpose-s.py` | R07nbK |
+| Pose proposal (BUCTD-style), simulated errors | rtmpose-s | `configs/pose-proposal_rtmpose-s.py` | B01 |
+| Pose proposal (BUCTD-style), RTMO-s errors | rtmpose-s | `configs/pose-proposal-rtmo-errors_rtmpose-s.py` | B02 |
+| Oversampling | rtmpose-s | `configs/oversampling_rtmpose-s.py` | E04os |
+| Synthetic overlap | rtmpose-s | `configs/synthetic-overlap_rtmpose-s.py` | E04sy |
+| Neighbour-box model + oversampling | rtmpose-s | `configs/neighbour-box-oversampling_rtmpose-s.py` | R05os |
+| Neighbour-box model + synthetic neighbours | rtmpose-s | `configs/neighbour-box-synthetic-overlap_rtmpose-s.py` | R05sy |
+| Neighbour-box model, channel at every stage | rtmpose-s | `configs/neighbour-box-every-stage_rtmpose-s.py` | R05ms |
+| Plain model, no random shift and scale | rtmpose-s | `configs/plain-no-shift-scale_rtmpose-s.py` | E05ns |
+| Distillation from ViTPose-B | rtmpose-s | `configs/distillation_rtmpose-s.py` | R11s |
+| Neighbour-box model + distillation | rtmpose-s | `configs/neighbour-box-distillation_rtmpose-s.py` | R11snbE |
+| Overlap-rich training, plain (fold A) | rtmpose-s | `configs/overlap-rich-plain-foldA_rtmpose-s.py` | T01a |
+| Overlap-rich training, plain (fold B) | rtmpose-s | `configs/overlap-rich-plain-foldB_rtmpose-s.py` | T01b |
+| Overlap-rich training, neighbour-box (fold A) | rtmpose-s | `configs/overlap-rich-neighbour-box-foldA_rtmpose-s.py` | T02a |
+| Overlap-rich training, neighbour-box (fold B) | rtmpose-s | `configs/overlap-rich-neighbour-box-foldB_rtmpose-s.py` | T02b |
+| Plain model | rtmpose-t | `configs/plain_rtmpose-t.py` | E04t |
+| Neighbour-box model | rtmpose-t | `configs/neighbour-box_rtmpose-t.py` | R04tnb |
+| Plain model | rtmpose-m | `configs/plain_rtmpose-m.py` | E04m |
+| Neighbour-box model | rtmpose-m | `configs/neighbour-box_rtmpose-m.py` | R04mnbE |
+| Plain model | hrnet-w32 | `configs/plain_hrnet-w32.py` | E09 |
+| Neighbour-box model | hrnet-w32 | `configs/neighbour-box_hrnet-w32.py` | H01 |
+| Plain model | lite-hrnet-18 | `configs/plain_lite-hrnet-18.py` | E08 |
+| Plain model | mobilenetv2 | `configs/plain_mobilenetv2.py` | M11b |
+| Neighbour-box model | mobilenetv2 | `configs/neighbour-box_mobilenetv2.py` | N11b |
+| ViTPose-B teacher | vitpose-b | `configs/teacher_vitpose-b.py` | E06 |
+| One-stage model | rtmo-s | `configs/one-stage_rtmo-s.py` | O01A |
+
+## Datasets
+AP-10K (MIT), APT-36K (CC BY 4.0) and APTv2 (licence to check) must be downloaded from their authors.
+
+The configs expect MMPose 1.3.2 next to this folder (`../mmpose`), as in the scripts.
