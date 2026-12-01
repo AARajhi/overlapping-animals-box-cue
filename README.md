@@ -52,6 +52,12 @@ Names as in the paper and Supplementary Table S13. "Run ID" is the prefix of the
 | ViTPose-B teacher | vitpose-b | `configs/teacher_vitpose-b.py` | E06 |
 | One-stage model | rtmo-s | `configs/one-stage_rtmo-s.py` | O01A |
 
+## Paths to set before training
+Three configs load the trained ViTPose-B teacher from a local training folder:
+`teacher_pretrained="work_dirs/E06_vitpose-base-100e_ap10k_split1_seed0/best_coco_AP_epoch_100.pth"`.
+They are `base_distillation_lite-hrnet-18.py` (used by the two MobileNetV2 configs), `distillation_rtmpose-s.py` and `neighbour-box-distillation_rtmpose-s.py`.
+Train the teacher first with `configs/teacher_vitpose-b.py`, or download the released teacher checkpoint (run ID E06, see `weights_inventory.txt`), and set this path to the file.
+
 ## Datasets
 AP-10K (MIT), APT-36K (CC BY 4.0) and APTv2 (licence to check) must be downloaded from their authors.
 
