@@ -59,6 +59,28 @@ They are `base_distillation_lite-hrnet-18.py` (used by the two MobileNetV2 confi
 Train the teacher first with `configs/teacher_vitpose-b.py`, or download the released teacher checkpoint (run ID E06, see `weights_inventory.txt`), and set this path to the file.
 
 ## Datasets
-AP-10K (MIT), APT-36K (CC BY 4.0) and APTv2 (licence to check) must be downloaded from their authors.
+Download the datasets from their authors and place them under `data/` of MMPose:
 
-The configs expect MMPose 1.3.2 next to this folder (`../mmpose`), as in the scripts.
+| Dataset | Use in this study | Source | Licence as stated by the authors |
+|---|---|---|---|
+| AP-10K | training and validation | https://github.com/AlexTheBad/AP-10K | MIT |
+| APT-36K | overlap test set, two-fold overlap-rich training | https://github.com/pandorgan/APT-36K | CC BY 4.0 (paper); MIT (repository) |
+| APTv2 | second overlap test set (clips not in APT-36K) | https://github.com/ViTAE-Transformer/APTv2 (data link in its README) | Apache-2.0 (repository) |
+
+The files in `data_lists/` list the test animals and folds used in the paper; they refer to the images of these datasets by their original ids and file names.
+
+## Models and pretrained weights
+Code base: MMPose 1.3.2 (https://github.com/open-mmlab/mmpose), placed next to this folder (`../mmpose`), as in the scripts. Copy the files of `mmpose_ext/` into the matching MMPose folders and apply `heads_init.patch`.
+
+Pretrained weights downloaded automatically by the configs (from OpenMMLab):
+
+| Network | Starting weights | Config |
+|---|---|---|
+| RTMPose-s | CSPNeXt-s, UDP AIC+COCO: https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-s_udp-aic-coco_210e-256x192-92f5a029_20230130.pth | `plain_rtmpose-s.py` and all RTMPose-s variants |
+| RTMPose-t | CSPNeXt-tiny, UDP AIC+COCO: https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/cspnext-tiny_udp-aic-coco_210e-256x192-cbed682d_20230130.pth | `plain_rtmpose-t.py`, `neighbour-box_rtmpose-t.py` |
+| RTMPose-m, HRNet-W32, Lite-HRNet-18 | as in the MMPose AP-10K base configs these files build on | `plain_rtmpose-m.py`, `plain_hrnet-w32.py`, `plain_lite-hrnet-18.py` |
+| ViTPose-B (teacher) | MAE ViT-B: https://download.openmmlab.com/mmpose/v1/pretrained_models/mae_pretrain_vit_base_20230913.pth | `teacher_vitpose-b.py` |
+| MobileNetV2 | ImageNet, `mmcls://mobilenet_v2` | `base_mobilenetv2.py` |
+| RTMO-s | COCO: https://download.openmmlab.com/mmpose/v1/projects/rtmo/rtmo-s_8xb32-600e_coco-640x640-8db55a59_20231211.pth | `one-stage_rtmo-s.py` |
+
+Trained checkpoints of this study: see `weights_inventory.txt` (released separately).
