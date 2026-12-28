@@ -1,14 +1,14 @@
-# Box cue for overlapping animals (draft repository, private)
+# Box cue for overlapping animals
 
-Code and data lists for: "Top-down pose models confuse overlapping animals when they are not told the target's extent" (A. A. Rajhi, manuscript in preparation).
+Code and data lists for the paper "Keypoint Misassignment in Top-Down Pose Estimation of Overlapping Animals: Characterisation and Mitigation" by Abeer A. Rajhi (submitted to *Animals*, MDPI, December 2026).
 
 ## Contents
 - `configs/` – MMPose 1.3.2 configs of the models in the paper (RTMPose-s/t/m, HRNet-W32, Lite-HRNet-18, MobileNetV2, ViTPose-B teacher, RTMO-s, pose-proposal baseline, two-fold APT-36K models T01/T02).
 - `mmpose_ext/` – added MMPose modules: the neighbour-box channel transform, 4-channel backbones with a zero-initialised extra convolution, data preprocessor, distillers. Copy into the matching folders of MMPose 1.3.2; `heads_init.patch` is the one change to an existing MMPose file.
-- `tools/` – test-set construction (overlap groups), two-fold split, end-to-end pipeline, statistics (seed-aware paired video bootstrap, Holm correction), efficiency and figures.
+- `tools/` – test-set construction (overlap groups), two-fold split, end-to-end pipeline, statistics (seed-aware paired video bootstrap, Holm correction) and efficiency.
 - `scripts/` – Windows batch files with the exact training and test commands.
 - `data_lists/` – APT-36K and APTv2 overlap test annotations (derived from the public datasets) and the APT-36K two-fold split.
-- `weights_inventory.txt` – trained checkpoints (about 4.7 GB in totalو to be released separately).
+- `weights_inventory.txt` – trained checkpoints (about 4.7 GB in total, to be released separately).
 
 ## Model names
 Names as in the paper and Supplementary Table S13. "Run ID" is the prefix of the training folders and of the checkpoints in `weights_inventory.txt`. Files starting with `base_` are shared settings that other configs build on.
@@ -52,6 +52,19 @@ Names as in the paper and Supplementary Table S13. "Run ID" is the prefix of the
 | ViTPose-B teacher | vitpose-b | `configs/teacher_vitpose-b.py` | E06 |
 | One-stage model | rtmo-s | `configs/one-stage_rtmo-s.py` | O01A |
 
+## Setup
+Tested on Windows 11 with Python 3.10, PyTorch 2.11.0 (CUDA 12.8), MMPose 1.3.2, MMEngine 0.10.7, MMDetection 3.3.0 and mmcv-lite 2.1.0, on one NVIDIA RTX 5070 Ti GPU.
+
+1. Clone MMPose 1.3.2 inside this folder as `mmpose/`. Copy the files of `mmpose_ext/` into the matching MMPose folders and apply `heads_init.patch`.
+2. Place the datasets under `mmpose/data/` (see "Datasets").
+3. Create an empty folder `records/` next to `tools/`. The tools write their results there.
+4. Run every command from `mmpose/`, for example `python ../tools/compute_statistics.py`.
+5. The batch files in `scripts/` start with `cd /d C:\poseproj\mmpose` and activate a conda environment named `mmpose`. Change these two lines to your own path and environment.
+
+Order of work: build the overlap test sets (`tools/apt36k_build_overlap_test.py`, `tools/aptv2_build_overlap_test.py`), train and test with the batch files, then run `tools/compute_statistics.py`, which writes the result tables.
+
+Configs that start with `check_` are 2-epoch trial runs of the config they name. The batch files use them to test a setup before a full training.
+
 ## Paths to set before training
 Three configs load the trained ViTPose-B teacher from a local training folder:
 `teacher_pretrained="work_dirs/E06_vitpose-base-100e_ap10k_split1_seed0/best_coco_AP_epoch_100.pth"`.
@@ -63,14 +76,14 @@ Download the datasets from their authors and place them under `data/` of MMPose:
 
 | Dataset | Use in this study | Source | Licence as stated by the authors |
 |---|---|---|---|
-| AP-10K | training and validation | https://github.com/AlexTheBad/AP-10K | MIT |
+| AP-10K | training and validation | https://github.com/AlexTheBad/AP-10K | MIT (paper); CC BY 4.0 (repository) |
 | APT-36K | overlap test set, two-fold overlap-rich training | https://github.com/pandorgan/APT-36K | CC BY 4.0 (paper); MIT (repository) |
 | APTv2 | second overlap test set (clips not in APT-36K) | https://github.com/ViTAE-Transformer/APTv2 (data link in its README) | Apache-2.0 (repository) |
 
 The files in `data_lists/` list the test animals and folds used in the paper; they refer to the images of these datasets by their original ids and file names.
 
 ## Models and pretrained weights
-Code base: MMPose 1.3.2 (https://github.com/open-mmlab/mmpose), placed next to this folder (`../mmpose`), as in the scripts. Copy the files of `mmpose_ext/` into the matching MMPose folders and apply `heads_init.patch`.
+Code base: MMPose 1.3.2 (https://github.com/open-mmlab/mmpose), cloned inside this folder as `mmpose/` (see "Setup").
 
 Pretrained weights downloaded automatically by the configs (from OpenMMLab):
 
@@ -84,3 +97,11 @@ Pretrained weights downloaded automatically by the configs (from OpenMMLab):
 | RTMO-s | COCO: https://download.openmmlab.com/mmpose/v1/projects/rtmo/rtmo-s_8xb32-600e_coco-640x640-8db55a59_20231211.pth | `one-stage_rtmo-s.py` |
 
 Trained checkpoints of this study: see `weights_inventory.txt` (released separately).
+
+## Citation
+Rajhi, A. A. Keypoint Misassignment in Top-Down Pose Estimation of Overlapping Animals: Characterisation and Mitigation. Submitted to *Animals* (MDPI), 2026.
+
+Contact: a.rajhi@seu.edu.sa
+
+## Licence
+This repository is released under the GNU Affero General Public License v3.0 (see `LICENSE`). The end-to-end detector uses Ultralytics YOLO11, which is distributed under the same licence. The datasets keep the licences of their authors (see "Datasets").
