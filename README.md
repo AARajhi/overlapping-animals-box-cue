@@ -8,7 +8,7 @@ Code and data lists for: "Top-down pose models confuse overlapping animals when 
 - `tools/` – test-set construction (overlap groups), two-fold split, end-to-end pipeline, statistics (seed-aware paired video bootstrap, Holm correction), efficiency and figures.
 - `scripts/` – Windows batch files with the exact training and test commands.
 - `data_lists/` – APT-36K and APTv2 overlap test annotations (derived from the public datasets) and the APT-36K two-fold split.
-- `weights_inventory.txt` – trained checkpoints (about 4.7 GB in total; to be released separately, e.g. Zenodo).
+- `weights_inventory.txt` – trained checkpoints (about 4.7 GB in totalو to be released separately).
 
 ## Model names
 Names as in the paper and Supplementary Table S13. "Run ID" is the prefix of the training folders and of the checkpoints in `weights_inventory.txt`. Files starting with `base_` are shared settings that other configs build on.
