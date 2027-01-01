@@ -116,7 +116,7 @@ Train and test the models as described above; the prediction files are then writ
 ## Citation
 Rajhi, A. A. Keypoint Misassignment in Top-Down Pose Estimation of Overlapping Animals: Characterisation and Mitigation. Submitted to *Animals* (MDPI), 2026 (manuscript animals-4842789).
 
-Contact: a.rajhi@seu.edu.sa
+Questions: please open an issue in this repository.
 
 ## Licence
 This repository is released under the GNU Affero General Public License v3.0 (see `LICENSE`). The end-to-end detector uses Ultralytics YOLO11, which is distributed under the same licence. The datasets keep the licences of their authors (see "Datasets").
